@@ -1,13 +1,13 @@
 {
-  "minVersionCode": 21600,
-  "releasedAt": "2026-11-25",
-  "size": 2046260,
-  "sha256": "7caaabf4d3120809a2eeeb9a12afc56bf3ec33286d99c6f6c19653cf34d29b35",
-  "apkPath": "/app/steamdeals-2.25.1.apk",
-  "version": "2.25.1",
   "notes": [
-    "FO 搜索框回车即搜：搜索框软键盘回车直接提交（与「搜索」按钮同一逻辑）",
-    "FT 色情游戏分级：18R chip 改「色情游戏」，rating=explicit 仅 descriptor 4/ESRB AO，18+ 角标仅 explicit（联动站点 v2.30.0）"
+    "GD：主题切换立即生效（内存态优先 + 写盘异常兜底）",
+    "修复「我的 → 主题」点深色无反应；主题选项高亮改跟内存态"
   ],
-  "versionCode": 22501
+  "size": 2046256,
+  "releasedAt": "2026-11-30",
+  "sha256": "ca62b8331268d817344acf3be163db58cbd2a172c983bbe55bac4ac337eb894c",
+  "minVersionCode": 21600,
+  "version": "2.25.2",
+  "versionCode": 22502,
+  "apkPath": "/app/dl/steamdeals-2.25.2.apk"
 }
