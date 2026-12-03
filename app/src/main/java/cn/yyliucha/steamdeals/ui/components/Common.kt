@@ -78,6 +78,15 @@ fun ownedByFullText(by: List<cn.yyliucha.steamdeals.data.api.OwnedByDto>): Strin
 fun steamImageUrl(appid: Long?, size: String = "header"): String? =
     appid?.let { "${BuildConfig.API_BASE_URL.trimEnd('/')}/img/steam/$it/$size" }
 
+/**
+ * 2026-12-03（所有者要求：App 详情页展示官方截图/视频）：截图与视频走服务器代理
+ * （shared.akamai.steamstatic.com 国内直连不通；代理端点 /img/proxy 只允许 .steamstatic.com）。
+ */
+fun steamMediaUrl(url: String?): String? =
+    url?.takeIf { it.isNotBlank() }?.let {
+        "${BuildConfig.API_BASE_URL.trimEnd('/')}/img/proxy?url=${android.net.Uri.encode(it)}"
+    }
+
 fun steamStoreUrl(appid: Long?): String? =
     appid?.let { "https://store.steampowered.com/app/$it/" }
 

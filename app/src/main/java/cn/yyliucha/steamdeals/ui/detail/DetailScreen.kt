@@ -9,10 +9,19 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.size
+
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import android.content.Intent
+import android.net.Uri
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.ui.graphics.Color
+import cn.yyliucha.steamdeals.ui.components.steamMediaUrl
 import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -622,6 +631,68 @@ private fun DetailContent(
             }
         }
 
+        // 官方截图/预告片（2026-12-03 所有者要求；数据来自 games.screenshots/movies，走 /img/proxy 代理）
+        if (game.movies.isNotEmpty() || game.screenshots.isNotEmpty()) {
+            item {
+                SectionCard(title = "官方截图与预告片") {
+                    if (game.movies.isNotEmpty()) {
+                        LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            items(game.movies) { m ->
+                                Box(
+                                    modifier = Modifier
+                                        .size(width = 180.dp, height = 101.dp)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                                        .clickable { openVideo(context, m.mp4 ?: m.webm) },
+                                ) {
+                                    AsyncImage(
+                                        model = steamMediaUrl(m.thumb),
+                                        contentDescription = m.name,
+                                        contentScale = ContentScale.Crop,
+                                        modifier = Modifier.fillMaxSize(),
+                                    )
+                                    Icon(
+                                        imageVector = Icons.Filled.PlayArrow,
+                                        contentDescription = null,
+                                        tint = Color.White,
+                                        modifier = Modifier
+                                            .align(Alignment.Center)
+                                            .size(40.dp),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                    if (game.screenshots.isNotEmpty()) {
+                        LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            modifier = Modifier.padding(top = if (game.movies.isNotEmpty()) 8.dp else 0.dp),
+                        ) {
+                            items(game.screenshots) { s ->
+                                AsyncImage(
+                                    model = steamMediaUrl(s.thumb ?: s.full),
+                                    contentDescription = null,
+                                    contentScale = ContentScale.Crop,
+                                    modifier = Modifier
+                                        .size(width = 180.dp, height = 101.dp)
+                                        .clip(RoundedCornerShape(8.dp))
+                                        .clickable {
+                                            val full = steamMediaUrl(s.full ?: s.thumb)
+                                            if (full != null) {
+                                                try {
+                                                    context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(full)))
+                                                } catch (_: Exception) {
+                                                }
+                                            }
+                                        },
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // 各区服报价
         item {
             SectionCard(title = stringResource(R.string.detail_section_offers)) {
@@ -1058,4 +1129,15 @@ private fun DlcRow(dlc: DlcItemDto, context: android.content.Context) {
 }
 
 
+
+
+
+/** 2026-12-03（所有者要求）：用系统播放器打开预告片（App 不内置 ExoPlayer，避免 APK 膨胀）。 */
+private fun openVideo(context: android.content.Context, url: String?) {
+    val u = steamMediaUrl(url) ?: return
+    try {
+        context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(u)))
+    } catch (_: Exception) {
+    }
+}
 

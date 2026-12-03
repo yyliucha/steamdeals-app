@@ -224,6 +224,23 @@ data class GameDto(
     val low_platform_name: String? = null,
     val low_platform: String? = null,
     val all_offers: List<OfferDto> = emptyList(),
+    // 2026-12-03（所有者要求：App 详情页展示官方截图/视频）：后端 games.screenshots/movies，只存 Steam CDN URL
+    val screenshots: List<GameScreenshotDto> = emptyList(),
+    val movies: List<GameMovieDto> = emptyList(),
+)
+
+@Serializable
+data class GameScreenshotDto(
+    val thumb: String? = null,
+    val full: String? = null,
+)
+
+@Serializable
+data class GameMovieDto(
+    val name: String? = null,
+    val thumb: String? = null,
+    val mp4: String? = null,
+    val webm: String? = null,
 )
 
 @Serializable
